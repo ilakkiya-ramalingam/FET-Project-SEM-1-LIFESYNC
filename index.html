@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeSync - Personal Growth Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2>LifeSync.</h2>
+        <p class="tagline">A little progress every day.</p>
+
+        <nav>
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('goals')">My Goals</button>
+            <button onclick="showPage('planner')">Daily Planner</button>
+            <button onclick="showPage('journal')">Mood & Journal</button>
+            <button onclick="showPage('progress')">My Progress</button>
+        </nav>
+
+        <button id="themeButton" class="theme-button"
+            onclick="changeTheme()">Change Theme</button>
+
+        <p class="sidebar-bottom">Grow at your own pace 🤎</p>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- HOME DASHBOARD -->
+
+        <section id="home" class="page">
+
+            <p id="todayDate" class="date"></p>
+
+            <h1>Welcome to LifeSync!</h1>
+
+            <p class="subtitle">
+                Make time for yourself. Every small step matters.
+            </p>
+
+            <div class="home-cards">
+
+                <div class="card">
+                    <h3>Total Goals</h3>
+                    <p id="goalCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Tasks Completed</h3>
+                    <p id="taskCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Journal Entries</h3>
+                    <p id="journalCount">0</p>
+                </div>
+
+            </div>
+
+            <div class="welcome-box">
+                <h2>Today's Inspiration 🌿</h2>
+                <p id="dailyQuote"></p>
+            </div>
+
+            <div class="welcome-box">
+                <h2>My Overall Progress</h2>
+                <p id="homeProgress">0% Completed</p>
+
+                <div class="progress-background">
+                    <div id="homeProgressBar"></div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- GOALS -->
+
+        <section id="goals" class="page hidden">
+
+            <h1>My Goals</h1>
+
+            <p class="subtitle">
+                Set goals and work towards becoming better.
+            </p>
+
+            <form id="goalForm">
+
+                <label>Goal Name</label>
+                <input type="text" id="goalInput"
+                    placeholder="Enter your goal" required>
+
+                <label>Category</label>
+
+                <select id="goalCategory">
+                    <option>Academic</option>
+                    <option>Personal</option>
+                    <option>Health</option>
+                    <option>Career</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Priority</label>
+
+                <select id="goalPriority">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                </select>
+
+                <label>Target Date</label>
+                <input type="date" id="goalDate">
+
+                <button type="submit">Add Goal</button>
+
+            </form>
+
+            <h2>My Goal List</h2>
+
+            <select id="goalFilter" class="filter">
+                <option value="all">All Goals</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+            </select>
+
+            <div id="goalList"></div>
+
+        </section>
+
+
+        <!-- DAILY PLANNER -->
+
+        <section id="planner" class="page hidden">
+
+            <h1>Daily Planner</h1>
+
+            <p class="subtitle">
+                Organise your day and manage your tasks.
+            </p>
+
+            <form id="taskForm">
+
+                <label>Task Name</label>
+
+                <input type="text" id="taskInput"
+                    placeholder="Enter your task" required>
+
+                <label>Task Date</label>
+
+                <input type="date" id="taskDate" required>
+
+                <label>Priority</label>
+
+                <select id="taskPriority">
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                </select>
+
+                <button type="submit">Add Task</button>
+
+            </form>
+
+            <h2>My Tasks</h2>
+
+            <select id="taskFilter" class="filter">
+                <option value="all">All Tasks</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+            </select>
+
+            <div id="taskList"></div>
+
+        </section>
+
+
+        <!-- MOOD AND JOURNAL -->
+
+        <section id="journal" class="page hidden">
+
+            <h1>Mood & Journal</h1>
+
+            <p class="subtitle">
+                Understand your thoughts and express yourself.
+            </p>
+
+            <form id="journalForm">
+
+                <label>How are you feeling today?</label>
+
+                <select id="moodInput">
+                    <option value="Happy">Happy 😊</option>
+                    <option value="Calm">Calm 🌿</option>
+                    <option value="Okay">Okay 🙂</option>
+                    <option value="Sad">Sad 🌧️</option>
+                    <option value="Excited">Excited ✨</option>
+                </select>
+
+                <label>Write about your day</label>
+
+                <textarea id="journalInput"
+                    placeholder="Write your thoughts here..."
+                    required></textarea>
+
+                <button type="submit">Save Entry</button>
+
+            </form>
+
+            <h2>Previous Entries</h2>
+
+            <input type="text" id="journalSearch"
+                placeholder="Search your entries...">
+
+            <select id="moodFilter" class="filter">
+                <option value="all">All Moods</option>
+                <option value="Happy">Happy</option>
+                <option value="Calm">Calm</option>
+                <option value="Okay">Okay</option>
+                <option value="Sad">Sad</option>
+                <option value="Excited">Excited</option>
+            </select>
+
+            <div id="journalList"></div>
+
+        </section>
+
+
+        <!-- PROGRESS -->
+
+        <section id="progress" class="page hidden">
+
+            <h1>My Progress</h1>
+
+            <p class="subtitle">
+                Look at how far you have come.
+            </p>
+
+            <div class="progress-card">
+
+                <h3>Goal Completion</h3>
+
+                <p id="goalProgressText">0%</p>
+
+                <div class="progress-background">
+                    <div id="goalProgressBar"></div>
+                </div>
+
+            </div>
+
+
+            <div class="progress-card">
+
+                <h3>Task Completion</h3>
+
+                <p id="taskProgressText">0%</p>
+
+                <div class="progress-background">
+                    <div id="taskProgressBar"></div>
+                </div>
+
+            </div>
+
+
+            <div class="home-cards">
+
+                <div class="card">
+                    <h3>Completed Goals</h3>
+                    <p id="completedGoals">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Completed Tasks</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Journal Entries</h3>
+                    <p id="totalJournals">0</p>
+                </div>
+
+            </div>
+
+
+            <div class="welcome-box">
+
+                <h2>Mood Summary</h2>
+
+                <div id="moodSummary"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
